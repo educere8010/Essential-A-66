@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천일문 독해 Essential A-66 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #1a2744;
+  --navy-light: #2a3a5c;
+  --gold: #c8a84b;
+  --gold-light: #e0c876;
+  --cream: #faf7f0;
+  --bg: #f5f3ed;
+  --text: #2c2c2c;
+  --text-light: #555;
+  --border: #d4cfc0;
+  --green: #2d6a4f;
+  --green-bg: #d8f3dc;
+  --red: #c1121f;
+  --red-bg: #ffd6d6;
+}
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.container { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 280px;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 28px 22px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 3px solid var(--gold);
+}
+.brand {
+  border-bottom: 1px solid rgba(200,168,75,0.3);
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.brand-sub {
+  font-size: 13px;
+  color: var(--cream);
+  margin-top: 4px;
+  font-weight: 300;
+}
+.brand-tel {
+  font-size: 11px;
+  color: rgba(250,247,240,0.7);
+  margin-top: 6px;
+}
+.sidebar-label {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.passage-list { list-style: none; }
+.passage-list li {
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.passage-list li:hover {
+  background: rgba(200,168,75,0.1);
+}
+.passage-list li.active {
+  background: rgba(200,168,75,0.2);
+  border-left-color: var(--gold);
+  color: var(--gold-light);
+  font-weight: 500;
+}
+.psg-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  color: var(--gold);
+  display: block;
+  letter-spacing: 1px;
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  padding: 0;
+  overflow-x: hidden;
+}
+.header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: var(--cream);
+  padding: 32px 48px;
+  border-bottom: 4px solid var(--gold);
+}
+.header-series {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.header-sub {
+  font-size: 14px;
+  margin-top: 6px;
+  color: rgba(250,247,240,0.85);
+  font-weight: 300;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  overflow-x: auto;
+}
+.tab {
+  padding: 16px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-light);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+.tab:hover { color: var(--navy); background: var(--cream); }
+.tab.active {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+  font-weight: 700;
+  background: var(--cream);
+}
+.tab-num {
+  font-family: 'EB Garamond', serif;
+  color: var(--gold);
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+/* ===== CONTENT ===== */
+.content { padding: 36px 48px; max-width: 1100px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .icon {
+  background: var(--gold);
+  color: var(--navy);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ===== 전문 ===== */
+.full-text-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--navy);
+  padding: 28px 32px;
+  border-radius: 4px;
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.full-text-box .sent-num {
+  color: var(--gold);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* ===== 문장분석 ===== */
+.sentence-block {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed var(--border);
+}
+.sentence-block:last-child { border-bottom: none; }
+.sent-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sent-num-circle {
+  width: 28px;
+  height: 28px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.sent-label {
+  font-size: 12px;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.eng-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 16px 22px;
+  border-radius: 3px;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+}
+.chunk-box {
+  background: var(--cream);
+  border-left: 3px solid var(--navy-light);
+  padding: 14px 20px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+.chunk-eng {
+  font-family: 'EB Garamond', serif;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+.chunk-kor {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.chunk-kor strong { color: var(--navy); font-weight: 600; }
+.gram-list {
+  background: #fffbef;
+  border: 1px solid #f0e3b8;
+  padding: 14px 20px;
+  border-radius: 3px;
+  margin-top: 10px;
+}
+.gram-item {
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.gram-item:last-child { margin-bottom: 0; }
+.gram-item .diamond { color: #b8860b; font-weight: 700; }
+.gram-item .triangle { color: var(--navy); margin-right: 4px; }
+.gram-item .star { color: var(--red); margin-right: 4px; }
+.gram-item .label-name {
+  color: #8b6914;
+  font-weight: 700;
+  font-family: 'EB Garamond', serif;
+}
+.gram-item .ex {
+  display: block;
+  margin-top: 4px;
+  margin-left: 12px;
+  color: var(--text);
+}
+.gram-item .pt {
+  display: block;
+  margin-top: 4px;
+  margin-left: 12px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+
+/* ===== 핵심단어 ===== */
+.word-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.word-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 80px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 3px solid #2d6a4f;
+  border-radius: 3px;
+  font-size: 14px;
+  align-items: center;
+}
+.word-row:nth-child(even) { background: #f9faf7; }
+.word-en {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy);
+}
+.word-kor { color: var(--text); }
+.word-pos {
+  font-style: italic;
+  color: #2d6a4f;
+  font-size: 13px;
+  font-family: 'EB Garamond', serif;
+}
+.word-deriv {
+  font-size: 13px;
+  color: var(--text-light);
+  font-family: 'EB Garamond', serif;
+}
+
+/* ===== 전문해석 ===== */
+.translation-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold);
+  padding: 28px 32px;
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* ===== 주제·요지 ===== */
+.theme-grid {
+  display: grid;
+  gap: 18px;
+}
+.theme-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 22px 26px;
+  border-radius: 4px;
+  border-top: 4px solid var(--navy);
+}
+.theme-card.gold { border-top-color: var(--gold); }
+.theme-card.dark { border-top-color: var(--navy-light); }
+.theme-label {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.theme-content { font-size: 15px; line-height: 1.8; color: var(--text); }
+.flow-list {
+  list-style: none;
+  counter-reset: flow;
+}
+.flow-list li {
+  counter-increment: flow;
+  padding: 10px 0 10px 44px;
+  position: relative;
+  border-bottom: 1px dotted var(--border);
+}
+.flow-list li:last-child { border-bottom: none; }
+.flow-list li::before {
+  content: counter(flow);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+.flow-stage {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ===== 배경지식 ===== */
+.bg-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid #2d6a4f;
+  padding: 24px 28px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+.bg-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bg-title::before {
+  content: '◆';
+  color: var(--gold);
+}
+.bg-body { font-size: 14px; line-height: 1.85; color: var(--text); }
+
+/* ===== 변형문제 ===== */
+.quiz-block {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.quiz-num {
+  background: var(--navy);
+  color: var(--gold);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+.quiz-type {
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--navy);
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.quiz-title { font-size: 15px; font-weight: 500; color: var(--navy); }
+.quiz-question {
+  font-size: 14px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: var(--cream);
+  border-radius: 3px;
+  border-left: 3px solid var(--gold);
+}
+.quiz-question .eng {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.choices { list-style: none; }
+.choice {
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: #fafafa;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.choice:hover { background: var(--cream); border-color: var(--gold); }
+.choice .num {
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.choice .txt { flex: 1; line-height: 1.6; }
+.choice.correct {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+.choice.correct::after { content: ' ✓'; margin-left: auto; color: var(--green); font-weight: 700; }
+.choice.wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+}
+.choice.wrong::after { content: ' ✗'; margin-left: auto; color: var(--red); font-weight: 700; }
+.explain {
+  display: none;
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: #f0f7f4;
+  border-left: 3px solid var(--green);
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #1a4731;
+}
+.explain.show { display: block; }
+.explain b { color: var(--green); }
+.reset-btn {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+}
+.reset-btn:hover { background: var(--navy-light); }
+
+/* 서술형 */
+.essay-block {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.essay-cond {
+  font-size: 13px;
+  color: var(--text-light);
+  background: #fff8e1;
+  padding: 8px 14px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--gold);
+}
+.essay-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  font-family: 'EB Garamond', 'Noto Sans KR', serif;
+  font-size: 15px;
+  line-height: 1.7;
+  resize: vertical;
+  background: var(--cream);
+}
+.essay-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: white;
+}
+.essay-toggle {
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+.essay-toggle:hover { background: var(--navy-light); }
+.essay-answer {
+  display: none;
+  margin-top: 12px;
+  padding: 16px 20px;
+  background: #f0f7f4;
+  border: 1px solid #c8e6c9;
+  border-left: 4px solid var(--green);
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.essay-answer.show { display: block; }
+.essay-answer .label {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+.essay-answer .eng {
+  font-family: 'EB Garamond', serif;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+.essay-answer .kor { color: var(--text); font-size: 13px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 60px;
+  padding: 24px 48px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-top: 3px solid var(--gold);
+}
+.footer .gold { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .content { padding: 24px 20px; }
+  .header { padding: 24px 20px; }
+  .word-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-title">EDUCARE</div>
+    <div class="brand-sub">에듀케레 영수학원</div>
+    <div class="brand-tel">055.363.8010 · 물금읍 양산</div>
+  </div>
+  <div class="sidebar-label">▸ 지문 목록</div>
+  <ul class="passage-list">
+    <li class="active" onclick="showPassage('p1', this)">
+      <span class="psg-num">A-66</span>
+      The Ubiquity of Gaming Addiction
+    </li>
+  </ul>
+</aside>
+
+<main class="main">
+<div class="header">
+  <div class="header-series">CHEONILMUN ESSENTIAL · A-66</div>
+  <h1 class="header-title">The Ubiquity of Gaming Addiction</h1>
+  <div class="header-sub">천일문 독해 Essential A-66 | 게임 중독의 편재성</div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('t1', this)"><span class="tab-num">①</span>전문</button>
+  <button class="tab" onclick="showTab('t2', this)"><span class="tab-num">②</span>문장분석</button>
+  <button class="tab" onclick="showTab('t3', this)"><span class="tab-num">③</span>핵심단어</button>
+  <button class="tab" onclick="showTab('t4', this)"><span class="tab-num">④</span>전문해석</button>
+  <button class="tab" onclick="showTab('t5', this)"><span class="tab-num">⑤</span>주제·요지</button>
+  <button class="tab" onclick="showTab('t6', this)"><span class="tab-num">⑥</span>배경지식</button>
+  <button class="tab" onclick="showTab('t7', this)"><span class="tab-num">⑦</span>변형문제</button>
+</nav>
+
+<div class="content">
+<div id="p1">
+
+<!-- ① 전문 -->
+<div class="panel active" id="t1">
+  <h2 class="section-title"><span class="icon">①</span>전문 (Original Text)</h2>
+  <div class="full-text-box">
+    <span class="sent-num">①</span> The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices.
+    <span class="sent-num">②</span> Undoubtedly, availability is a key factor in all forms of addiction, according to Douglas Gentile, a distinguished professor of psychology at Iowa State University.
+    <span class="sent-num">③</span> "If there isn't a game available on your device, you're not going to get addicted to it," he stated in an interview.
+    <span class="sent-num">④</span> Likewise, no matter how far you are from games, resisting the temptation is never easy.
+    <span class="sent-num">⑤</span> With games "more available and ubiquitous on every screen that we have around us," he says, compulsive playing is likely to continue to grow.
+    <span class="sent-num">⑥</span> Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade.
+    <span class="sent-num">⑦</span> The idea has been to expand markets beyond small reserves of enthusiastic gamers into the entertainment mainstream — to "sell to more people rather than sell more and more to less people," as Nintendo executive Cammie Dunaway has described it.
+  </div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="panel" id="t2">
+  <h2 class="section-title"><span class="icon">②</span>문장분석 (Sentence Analysis)</h2>
+
+  <!-- S1 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">①</span>
+      <span class="sent-label">SENTENCE 1</span>
+    </div>
+    <div class="eng-box">
+      The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">The addictive pull of gaming / has only been strengthened / by improvements in games' graphics, audio quality, realism, speedier downloads, / and all-the-time-everywhere availability / through mobile devices.</div>
+      <div class="chunk-kor"><strong>게임의 중독성 있는 끌어당김은</strong> / 오직 강화되어 왔다 / 게임의 그래픽, 음질, 사실성, 더 빠른 다운로드의 향상에 의해 / 그리고 언제 어디서나 이용 가능함에 의해 / 모바일 기기를 통한.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">현재완료 수동태 (has been p.p.)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>has only been strengthened</em> — '오직 강화되어 왔다'</span>
+        <span class="pt"><span class="star">★</span> 'has been + p.p.' 형태로 과거부터 현재까지 지속된 수동의 의미. 부사 'only'의 위치(조동사와 본동사 사이)도 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">전치사구 병렬 (by A, B, C, and D)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>by improvements ... and all-the-time-everywhere availability</em></span>
+        <span class="pt"><span class="star">★</span> 'by' 뒤에 명사구 두 덩어리(improvements / availability)가 등위접속사 'and'로 병렬 연결. 병렬 구조 파악 문제로 출제 가능.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">복합형용사 (hyphenated adjective)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>all-the-time-everywhere availability</em> — '언제 어디서나 이용 가능함'</span>
+        <span class="pt"><span class="star">★</span> 하이픈으로 연결된 복합형용사가 명사를 수식. 어법 변형 시 형태 변형 여부 주의.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">②</span>
+      <span class="sent-label">SENTENCE 2</span>
+    </div>
+    <div class="eng-box">
+      Undoubtedly, availability is a key factor in all forms of addiction, according to Douglas Gentile, a distinguished professor of psychology at Iowa State University.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">Undoubtedly, / availability is a key factor / in all forms of addiction, / according to Douglas Gentile, / a distinguished professor of psychology / at Iowa State University.</div>
+      <div class="chunk-kor">의심할 여지없이, / 이용 가능성은 핵심 요인이다 / 모든 형태의 중독에 있어 / Douglas Gentile에 따르면 / 즉 심리학 저명 교수인 / Iowa 주립대학교의.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">동격 명사구 (apposition)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>Douglas Gentile, a distinguished professor of psychology at Iowa State University</em></span>
+        <span class="pt"><span class="star">★</span> 콤마(,) 뒤의 명사구가 앞 고유명사를 부연 설명. 동격 콤마는 관계대명사 비제한적 용법과 함께 자주 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">문두 부사 (sentence adverb)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>Undoubtedly,</em> — '의심할 여지없이'</span>
+        <span class="pt"><span class="star">★</span> 문장 전체를 수식하는 부사가 문두에 위치. 'Undoubtedly = There is no doubt that ~'로 환언 가능.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">전치사구 according to</span>
+        <span class="ex"><span class="triangle">▶</span> <em>according to Douglas Gentile</em> — '~에 따르면'</span>
+        <span class="pt"><span class="star">★</span> 출처/근거를 나타내는 전치사구. 인용·연구 결과 도입 시 자주 사용.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">③</span>
+      <span class="sent-label">SENTENCE 3</span>
+    </div>
+    <div class="eng-box">
+      "If there isn't a game available on your device, you're not going to get addicted to it," he stated in an interview.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">"If there isn't a game available on your device, / you're not going to get addicted to it," / he stated in an interview.</div>
+      <div class="chunk-kor">"만약 당신의 기기에 이용 가능한 게임이 없다면, / 당신은 그것에 중독되지 않을 것이다," / 그는 인터뷰에서 말했다.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">조건의 부사절 (If + 현재시제)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>If there isn't a game available, you're not going to get addicted</em></span>
+        <span class="pt"><span class="star">★</span> 미래의 일을 가정할 때 if절은 현재시제(isn't), 주절은 미래표현(be going to). 시제 일치 어법 출제 단골.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">There is/are 구문 + 후치 형용사</span>
+        <span class="ex"><span class="triangle">▶</span> <em>there isn't a game available</em> — '이용 가능한 게임이 없다'</span>
+        <span class="pt"><span class="star">★</span> 형용사 'available'이 명사 'a game'을 후치 수식. 형용사가 명사 뒤에서 수식하는 경우(서술 수식어)에 주목.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">get + p.p. (수동 의미)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>get addicted to it</em> — '그것에 중독되다'</span>
+        <span class="pt"><span class="star">★</span> 'get + p.p.'는 'be + p.p.'보다 변화·동작성을 강조. 'be addicted to(상태)' vs 'get addicted to(과정)' 구분.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">④</span>
+      <span class="sent-label">SENTENCE 4</span>
+    </div>
+    <div class="eng-box">
+      Likewise, no matter how far you are from games, resisting the temptation is never easy.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">Likewise, / no matter how far you are from games, / resisting the temptation / is never easy.</div>
+      <div class="chunk-kor">마찬가지로, / 게임으로부터 아무리 멀리 떨어져 있더라도, / 유혹에 저항하는 것은 / 결코 쉽지 않다.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">복합관계부사 (no matter how + 형/부 + S + V)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>no matter how far you are from games</em> — '아무리 멀리 떨어져 있더라도'</span>
+        <span class="pt"><span class="star">★</span> 'no matter how = however'로 양보의 부사절 유도. 'how' 뒤에 형용사/부사가 도치되어 위치하는 어순 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">동명사 주어 (Gerund Subject)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>resisting the temptation is never easy</em></span>
+        <span class="pt"><span class="star">★</span> 동명사구가 주어로 쓰일 때 단수 취급(is). 'resisting → are' 같은 수일치 오류 어법 문제 빈출.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">부정 부사 never (강조)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>is never easy</em> — '결코 쉽지 않다'</span>
+        <span class="pt"><span class="star">★</span> 'never'는 'not ~ ever'보다 강한 부정. be동사 뒤에 위치하여 보어를 부정.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">⑤</span>
+      <span class="sent-label">SENTENCE 5</span>
+    </div>
+    <div class="eng-box">
+      With games "more available and ubiquitous on every screen that we have around us," he says, compulsive playing is likely to continue to grow.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">With games "more available and ubiquitous / on every screen / that we have around us," / he says, / compulsive playing / is likely to continue to grow.</div>
+      <div class="chunk-kor">게임이 더 이용 가능하고 편재된 상태로 / 모든 화면에서 / 우리 주변에 있는, / 그가 말하길, / 강박적인 게임플레이는 / 계속 증가할 가능성이 높다.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">with + 명사 + 형용사 (부대상황)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>With games more available and ubiquitous</em> — '게임이 더 이용 가능하고 편재된 채로'</span>
+        <span class="pt"><span class="star">★</span> 'with + 목적어 + 형용사/분사' 구문은 동시 상황을 나타냄. 형용사 자리에 부사 오면 어법 오답.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">목적격 관계대명사 that</span>
+        <span class="ex"><span class="triangle">▶</span> <em>every screen that we have around us</em></span>
+        <span class="pt"><span class="star">★</span> 선행사 'every screen'을 수식하는 목적격 관계대명사 'that'. 'that' 생략 가능 여부 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">be likely to부정사</span>
+        <span class="ex"><span class="triangle">▶</span> <em>is likely to continue to grow</em> — '계속 증가할 가능성이 높다'</span>
+        <span class="pt"><span class="star">★</span> 'be likely to V'는 추측의 표현. to부정사 두 개(to continue + to grow)가 연쇄로 이어지는 구조 주의.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">⑥</span>
+      <span class="sent-label">SENTENCE 6</span>
+    </div>
+    <div class="eng-box">
+      Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">Indeed, / transforming gaming into a ubiquitous presence, / an obsession and "addiction" for everyone, / has been / the gaming industry's stated goal / for the last decade.</div>
+      <div class="chunk-kor">실제로, / 게임을 어디에나 존재하는 것으로 변화시키는 것은, / 즉 모두에게 강박과 "중독"이 되도록 (변화시키는 것은), / ~이어 왔다 / 게임 산업의 명시된 목표 / 지난 10년간.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">동명사 주어 + 단수동사 수일치</span>
+        <span class="ex"><span class="triangle">▶</span> <em>transforming gaming ... has been the goal</em></span>
+        <span class="pt"><span class="star">★</span> 동명사구 'transforming gaming...'이 주어이므로 단수 'has been'. 주어와 동사 사이 긴 삽입어구가 있을 때 수일치 함정 문제 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">transform A into B</span>
+        <span class="ex"><span class="triangle">▶</span> <em>transforming gaming into a ubiquitous presence</em></span>
+        <span class="pt"><span class="star">★</span> 'transform A into B' = 'A를 B로 변화시키다'. into 뒤에 명사가 와야 하며 to부정사 오면 오답.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">동격 콤마 (apposition)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>a ubiquitous presence, an obsession and "addiction" for everyone</em></span>
+        <span class="pt"><span class="star">★</span> 콤마로 연결된 두 명사구가 동격 관계. 뒤의 명사구가 앞 명사구를 구체화·부연 설명.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">현재완료 + for + 기간</span>
+        <span class="ex"><span class="triangle">▶</span> <em>has been ... for the last decade</em></span>
+        <span class="pt"><span class="star">★</span> 'for the last + 기간'은 현재완료와 호응. 과거시제 'was'와 함께 쓰면 어법 오답.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="sentence-block">
+    <div class="sent-header">
+      <span class="sent-num-circle">⑦</span>
+      <span class="sent-label">SENTENCE 7</span>
+    </div>
+    <div class="eng-box">
+      The idea has been to expand markets beyond small reserves of enthusiastic gamers into the entertainment mainstream — to "sell to more people rather than sell more and more to less people," as Nintendo executive Cammie Dunaway has described it.
+    </div>
+    <div class="chunk-box">
+      <div class="chunk-eng">The idea has been / to expand markets / beyond small reserves of enthusiastic gamers / into the entertainment mainstream / — to "sell to more people / rather than sell more and more to less people," / as Nintendo executive Cammie Dunaway has described it.</div>
+      <div class="chunk-kor">그 발상은 ~이어 왔다 / 시장을 확장하는 것 / 열성적인 게이머라는 작은 예비군을 넘어 / 엔터테인먼트 주류로 / — 즉, "더 많은 사람들에게 파는 것 / 더 적은 사람들에게 더 많이 파는 대신," / Nintendo 임원 Cammie Dunaway가 그것을 묘사했듯이.</div>
+    </div>
+    <div class="gram-list">
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">to부정사 보어 (be + to V, 명사적 용법)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>The idea has been to expand markets</em></span>
+        <span class="pt"><span class="star">★</span> 주격 보어로 쓰인 to부정사. 'The idea = to expand'의 등가 관계.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">A rather than B (병렬)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>sell to more people rather than sell more and more to less people</em></span>
+        <span class="pt"><span class="star">★</span> 'A rather than B'는 'B보다는 A를'. 양쪽이 동일한 문법적 형태(원형부정사 sell ~ sell)로 병렬되어야 함.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">접속사 as (~듯이, 양태)</span>
+        <span class="ex"><span class="triangle">▶</span> <em>as Nintendo executive Cammie Dunaway has described it</em></span>
+        <span class="pt"><span class="star">★</span> 'as'가 양태 부사절 접속사로 사용됨. 'as'의 다양한 용법(이유/시간/양태/비교) 구분 출제.</span>
+      </div>
+      <div class="gram-item"><span class="diamond">◆</span> <span class="label-name">동격 명사 + 고유명사</span>
+        <span class="ex"><span class="triangle">▶</span> <em>Nintendo executive Cammie Dunaway</em></span>
+        <span class="pt"><span class="star">★</span> 직책/소속 + 사람 이름의 동격 구조. 콤마 없이 직접 연결된 동격은 매체·논픽션 글에서 자주 등장.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="panel" id="t3">
+  <h2 class="section-title"><span class="icon">③</span>핵심단어 및 표현 (Key Vocabulary)</h2>
+  <div class="word-grid">
+    <div class="word-row">
+      <div class="word-en">addictive</div>
+      <div class="word-kor">중독성 있는</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">addiction (n.), addict (v./n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">pull</div>
+      <div class="word-kor">끌어당기는 힘, 매력</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">pull (v.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">strengthen</div>
+      <div class="word-kor">강화하다</div>
+      <div class="word-pos">v.</div>
+      <div class="word-deriv">strength (n.), strong (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">realism</div>
+      <div class="word-kor">사실성, 현실주의</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">real (adj.), realistic (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">availability</div>
+      <div class="word-kor">이용 가능성</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">available (adj.), avail (v.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">undoubtedly</div>
+      <div class="word-kor">의심할 여지없이</div>
+      <div class="word-pos">adv.</div>
+      <div class="word-deriv">doubt (n./v.), doubtful (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">distinguished</div>
+      <div class="word-kor">저명한, 뛰어난</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">distinguish (v.), distinction (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">resist</div>
+      <div class="word-kor">저항하다, 견디다</div>
+      <div class="word-pos">v.</div>
+      <div class="word-deriv">resistance (n.), resistant (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">temptation</div>
+      <div class="word-kor">유혹</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">tempt (v.), tempting (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">ubiquitous</div>
+      <div class="word-kor">어디에나 있는, 편재하는</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">ubiquity (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">compulsive</div>
+      <div class="word-kor">강박적인, 통제할 수 없는</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">compel (v.), compulsion (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">transform A into B</div>
+      <div class="word-kor">A를 B로 변화시키다</div>
+      <div class="word-pos">phr.</div>
+      <div class="word-deriv">transformation (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">obsession</div>
+      <div class="word-kor">강박, 집착</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">obsess (v.), obsessive (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">stated</div>
+      <div class="word-kor">명시된, 언급된</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">state (v./n.), statement (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">reserve</div>
+      <div class="word-kor">예비군, 비축, 보호 구역</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">reserved (adj.), reservation (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">enthusiastic</div>
+      <div class="word-kor">열성적인, 열광적인</div>
+      <div class="word-pos">adj.</div>
+      <div class="word-deriv">enthusiasm (n.), enthusiast (n.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">mainstream</div>
+      <div class="word-kor">주류</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">mainstream (adj.)</div>
+    </div>
+    <div class="word-row">
+      <div class="word-en">executive</div>
+      <div class="word-kor">임원, 경영진</div>
+      <div class="word-pos">n.</div>
+      <div class="word-deriv">execute (v.), execution (n.)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="panel" id="t4">
+  <h2 class="section-title"><span class="icon">④</span>전문해석 (Full Translation)</h2>
+  <div class="translation-box">
+    게임이 가진 중독적인 끌어당김은 게임의 그래픽, 음질, 사실감, 더 빠른 다운로드 속도의 발전, 그리고 모바일 기기를 통해 언제 어디서나 이용할 수 있는 가용성이 향상되면서 더욱 강해져 왔다. Iowa 주립대학의 저명한 심리학 교수인 Douglas Gentile에 따르면, 이용 가능성은 모든 형태의 중독에서 의심할 여지 없이 핵심 요인이다. 그는 한 인터뷰에서 "당신의 기기에 게임이 깔려 있지 않다면, 당신은 그것에 중독되지 않을 것이다"라고 말했다. 마찬가지로, 아무리 게임으로부터 멀리 떨어져 있더라도 그 유혹에 저항하기란 결코 쉽지 않다. 그의 말처럼, 게임이 "우리 주변의 모든 화면에서 더 쉽게 접할 수 있고 어디에나 존재하는" 상황에서 강박적인 게임 플레이는 계속 늘어날 가능성이 높다. 실제로 게임을 모두에게 늘 곁에 있는 존재—강박이자 "중독"—로 만드는 것은 지난 10년 동안 게임 업계가 공언해 온 목표였다. 그 발상은 시장을 열성적인 게이머라는 작은 예비군을 넘어 엔터테인먼트의 주류로 확장하는 것이었다. Nintendo 임원인 Cammie Dunaway가 묘사했듯, "더 적은 사람에게 더 많이 파는 것이 아니라 더 많은 사람에게 파는 것"이 그 핵심이다.
+  </div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="panel" id="t5">
+  <h2 class="section-title"><span class="icon">⑤</span>주제 · 요지 · 구조</h2>
+  <div class="theme-grid">
+    <div class="theme-card">
+      <div class="theme-label">▸ 주제 (Topic)</div>
+      <div class="theme-content">기술 발전과 모바일 기기를 통한 게임의 편재성(ubiquity)이 게임 중독을 강화·확산시키는 핵심 요인이라는 점, 그리고 이를 '의도적으로 추구해 온' 게임 산업의 전략.</div>
+    </div>
+    <div class="theme-card gold">
+      <div class="theme-label">▸ 요지 (Main Idea)</div>
+      <div class="theme-content">게임의 그래픽·음질·사실성·다운로드 속도의 향상과 모바일을 통한 24시간 접근성이 게임 중독을 더 강력하게 만들었으며, 게임 산업은 의도적으로 게임을 '모두를 위한 강박이자 중독'으로 만들어 시장을 주류로 확장하는 것을 지난 10년의 목표로 삼아 왔다.</div>
+    </div>
+    <div class="theme-card dark">
+      <div class="theme-label">▸ 구조 흐름 (Structure)</div>
+      <ol class="flow-list">
+        <li><span class="flow-stage">도입 (Introduction)</span>기술 향상과 모바일 기기로 인해 게임의 중독적 끌어당김이 강화되어 왔음을 제시.</li>
+        <li><span class="flow-stage">전개 1 (Development)</span>심리학 교수 Douglas Gentile의 견해 인용 — '이용 가능성'이 모든 중독의 핵심 요인이며, 게임이 어디에나 있을 때 강박적 플레이는 계속 증가함.</li>
+        <li><span class="flow-stage">전개 2 (Industry Goal)</span>게임 산업이 지난 10년간 게임을 '모두에게 편재하는 존재·중독'으로 만드는 것을 명시적 목표로 추구해 왔다는 점을 제시.</li>
+        <li><span class="flow-stage">결론 (Conclusion)</span>Nintendo 임원의 발언을 통해 시장 확장 전략—"소수에게 더 많이가 아닌 다수에게 판매"—을 통해 게임 산업의 의도적 전략을 강조.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="panel" id="t6">
+  <h2 class="section-title"><span class="icon">⑥</span>지문의 배경지식 (Background Knowledge)</h2>
+
+  <div class="bg-card">
+    <div class="bg-title">Douglas A. Gentile (게임 중독 연구의 권위자)</div>
+    <div class="bg-body">
+      미국 Iowa State University 심리학과 교수로, 미디어가 아동·청소년에게 미치는 영향을 연구하는 발달심리학자. 게임 중독(Gaming Disorder)을 의학적 질병으로 분류해야 하는지에 대한 학술 논쟁의 중심 인물 중 한 명이다. WHO(세계보건기관)가 2018년 ICD-11(국제질병분류 11판)에 'Gaming Disorder'를 공식 등재하는 데 기반이 된 다수의 연구를 진행했으며, 'addiction에서 가장 중요한 환경적 요인은 접근성(availability)'이라는 그의 견해는 알코올·약물 중독 연구 전통과 맥을 같이 한다.
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-title">Gaming Disorder & 중독의 환경 가설 (Availability Hypothesis)</div>
+    <div class="bg-body">
+      WHO는 게임 장애를 "게임에 대한 통제력 상실, 다른 활동보다 게임을 우선시하는 행동, 부정적 결과에도 불구하고 게임을 지속하는 패턴이 12개월 이상 지속되는 상태"로 정의한다. 중독 연구에서 '접근성 가설(Availability Hypothesis)'은 어떤 행동/물질에 대한 노출 빈도와 접근 용이성이 높을수록 중독 발생 확률이 높아진다는 이론으로, 음주 가능 연령·도박 합법화·약물 처방 정책 등 공중보건 정책의 이론적 근거가 된다. 본문은 이 고전적 가설을 디지털 게임에 적용한 사례.
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-title">모바일 게임 산업의 시장 확장 전략 (Market Mainstreaming)</div>
+    <div class="bg-body">
+      2007년 iPhone 출시와 2008년 App Store 개설 이후 게임 산업은 '하드코어 게이머' 중심에서 '캐주얼 게이머' 중심으로 패러다임이 전환되었다. Nintendo Wii(2006), 닌텐도 DS의 'Touch! Generations' 시리즈(예: Brain Age), 모바일 게임(Candy Crush, Pokémon GO)은 모두 '비게이머를 게이머로 만드는' 전략의 산물이다. 본문에 인용된 Cammie Dunaway는 2007–2010년 Nintendo of America의 마케팅 부사장(Executive VP of Sales & Marketing)을 역임했으며, 'Blue Ocean Strategy'(W. Chan Kim)에 입각한 시장 확장 전략으로 Wii의 글로벌 흥행을 이끌었다.
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-title">"Sell to more people rather than sell more to less people"</div>
+    <div class="bg-body">
+      이 발언은 전통적 게임 산업의 비즈니스 모델을 뒤집는 표현이다. 1990–2000년대 콘솔 게임 산업은 '핵심 팬에게 고가의 타이틀을 다수 판매'하는 모델이었으나, Nintendo는 Wii·DS를 통해 '저렴한 가격으로 광범위한 고객층에 진입'하는 전략을 채택했다. 이는 Free-to-Play(F2P)·인앱결제(IAP) 모델로 진화하여 오늘날 모바일 게임 시장의 표준이 되었으며, 동시에 '누구나 쉽게 접근→쉽게 중독될 수 있다'는 우려도 함께 키웠다. 즉, 시장 확장 전략과 중독 위험은 동전의 양면.
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-title">어휘 'ubiquitous'의 학술적 함의</div>
+    <div class="bg-body">
+      'ubiquitous'(편재하는)는 라틴어 'ubique'(everywhere)에서 유래한 단어로, 1988년 컴퓨터 과학자 Mark Weiser가 'ubiquitous computing'이라는 용어를 제안한 이후 IT·미디어 학술 담론의 핵심 키워드가 되었다. '눈에 띄지 않으면서도 일상 어디에나 존재하는 컴퓨팅 환경'을 뜻하며, 본문에서는 게임이 단순히 '많이 보이는' 수준을 넘어 '의식하지 못하는 사이에 일상에 침투해 있는' 상태를 함축한다. 수능·내신에서 'ubiquitous'는 'omnipresent, pervasive, widespread'와 동의어로 출제된다.
+    </div>
+  </div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="panel" id="t7">
+  <h2 class="section-title"><span class="icon">⑦</span>변형문제 (Practice Questions)</h2>
+
+  <!-- Q1 주제 추론 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num">1</span>
+      <span class="quiz-type">주제 추론</span>
+    </div>
+    <div class="quiz-title">다음 글의 주제로 가장 적절한 것은?</div>
+    <div class="quiz-question eng">
+      The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, and all-the-time-everywhere availability through mobile devices. Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade.
+    </div>
+    <ul class="choices">
+      <li class="choice" onclick="check(this, 'q1', false, '게임 그래픽 발전사가 아니라, 접근성 강화와 산업의 의도적 전략에 초점.')"><span class="num">①</span><span class="txt">게임 그래픽 기술의 역사적 발전 단계</span></li>
+      <li class="choice" onclick="check(this, 'q1', false, '모바일 기기 보급률 자체가 주제가 아님.')"><span class="num">②</span><span class="txt">모바일 기기 보급률의 세계적 확산 추세</span></li>
+      <li class="choice" onclick="check(this, 'q1', true, '게임의 편재성(ubiquity)이 중독을 강화시키며, 이는 산업이 의도적으로 추구해 온 목표라는 점이 핵심.')"><span class="num">③</span><span class="txt">게임의 편재성과 중독성을 강화하려는 게임 산업의 의도적 전략</span></li>
+      <li class="choice" onclick="check(this, 'q1', false, '청소년 보호 대책에 대한 언급은 본문에 없음.')"><span class="num">④</span><span class="txt">청소년 게임 중독을 막기 위한 사회적 대책 마련</span></li>
+      <li class="choice" onclick="check(this, 'q1', false, '심리학 연구 방법론은 본문의 주제가 아님.')"><span class="num">⑤</span><span class="txt">심리학 연구에서 중독을 측정하는 방법론적 한계</span></li>
+    </ul>
+    <div class="explain" id="exp-q1"></div>
+    <button class="reset-btn" onclick="reset('q1')">↺ 다시 풀기</button>
+  </div>
+
+  <!-- Q2 빈칸 추론 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num">2</span>
+      <span class="quiz-type">빈칸 추론</span>
+    </div>
+    <div class="quiz-title">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+    <div class="quiz-question eng">
+      Undoubtedly, ___________ is a key factor in all forms of addiction, according to Douglas Gentile. "If there isn't a game available on your device, you're not going to get addicted to it," he stated.
+    </div>
+    <ul class="choices">
+      <li class="choice" onclick="check(this, 'q2', false, '본문은 가격이 아닌 접근성을 핵심 요인으로 제시.')"><span class="num">①</span><span class="txt">affordability (구매 가능성)</span></li>
+      <li class="choice" onclick="check(this, 'q2', false, '광고 효과가 핵심 요인은 아님.')"><span class="num">②</span><span class="txt">advertising (광고)</span></li>
+      <li class="choice" onclick="check(this, 'q2', true, 'Gentile의 인용 — 기기에 게임이 없으면 중독되지 않는다는 말은 \\'이용 가능성\\'이 핵심임을 직접 진술.')"><span class="num">③</span><span class="txt">availability (이용 가능성)</span></li>
+      <li class="choice" onclick="check(this, 'q2', false, '난이도는 본문과 무관.')"><span class="num">④</span><span class="txt">difficulty (난이도)</span></li>
+      <li class="choice" onclick="check(this, 'q2', false, '경쟁 요소는 본문에 언급되지 않음.')"><span class="num">⑤</span><span class="txt">competition (경쟁)</span></li>
+    </ul>
+    <div class="explain" id="exp-q2"></div>
+    <button class="reset-btn" onclick="reset('q2')">↺ 다시 풀기</button>
+  </div>
+
+  <!-- Q3 어법 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num">3</span>
+      <span class="quiz-type">어법 오류</span>
+    </div>
+    <div class="quiz-title">다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?</div>
+    <div class="quiz-question eng">
+      Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, ① <u>have</u> been the gaming industry's stated goal for the last decade. The idea ② <u>has been</u> to expand markets beyond small reserves of enthusiastic gamers ③ <u>into</u> the entertainment mainstream — to "sell to more people ④ <u>rather than</u> sell more and more to less people," as Nintendo executive Cammie Dunaway ⑤ <u>has described</u> it.
+    </div>
+    <ul class="choices">
+      <li class="choice" onclick="check(this, 'q3', true, '주어가 동명사구 \\'transforming gaming...\\'이므로 단수동사 \\'has\\'가 와야 함. \\'have\\' → \\'has\\'.')"><span class="num">①</span><span class="txt">have → has (동명사 주어 단수 수일치)</span></li>
+      <li class="choice" onclick="check(this, 'q3', false, 'The idea가 단수 주어이므로 has been 정확.')"><span class="num">②</span><span class="txt">has been (어법상 정확)</span></li>
+      <li class="choice" onclick="check(this, 'q3', false, 'expand markets into ~ : \\'~로 시장을 확장하다\\' 정확.')"><span class="num">③</span><span class="txt">into (어법상 정확)</span></li>
+      <li class="choice" onclick="check(this, 'q3', false, 'A rather than B 병렬 구조 정확.')"><span class="num">④</span><span class="txt">rather than (어법상 정확)</span></li>
+      <li class="choice" onclick="check(this, 'q3', false, '현재완료 has described는 결과·완료 의미로 적절.')"><span class="num">⑤</span><span class="txt">has described (어법상 정확)</span></li>
+    </ul>
+    <div class="explain" id="exp-q3"></div>
+    <button class="reset-btn" onclick="reset('q3')">↺ 다시 풀기</button>
+  </div>
+
+  <!-- Q4 내용 불일치 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num">4</span>
+      <span class="quiz-type">내용 불일치</span>
+    </div>
+    <div class="quiz-title">윗글의 내용과 일치하지 <strong>않는</strong> 것은?</div>
+    <ul class="choices">
+      <li class="choice" onclick="check(this, 'q4', false, '본문 1번 문장에 그래픽·음질·사실성·다운로드 속도 향상이 언급됨 — 일치.')"><span class="num">①</span><span class="txt">게임의 그래픽, 음질, 사실성, 다운로드 속도의 향상은 게임의 중독적 끌림을 강화시켰다.</span></li>
+      <li class="choice" onclick="check(this, 'q4', false, 'Douglas Gentile은 Iowa 주립대 심리학 교수로 명시됨 — 일치.')"><span class="num">②</span><span class="txt">Douglas Gentile은 Iowa 주립대학교의 저명한 심리학 교수이다.</span></li>
+      <li class="choice" onclick="check(this, 'q4', true, '본문은 반대로 \\'아무리 멀리 떨어져 있어도 유혹에 저항하기 쉽지 않다\\'고 함. 거리가 멀어진다고 유혹이 사라지는 것이 아님.')"><span class="num">③</span><span class="txt">게임에서 멀리 떨어져 있을수록 유혹에 저항하기가 쉬워진다.</span></li>
+      <li class="choice" onclick="check(this, 'q4', false, '6번 문장에 \\'지난 10년간 게임 산업의 명시된 목표\\'로 직접 언급 — 일치.')"><span class="num">④</span><span class="txt">게임을 모두에게 편재하는 존재로 만드는 것은 지난 10년간 게임 산업의 명시된 목표였다.</span></li>
+      <li class="choice" onclick="check(this, 'q4', false, 'Cammie Dunaway는 Nintendo 임원으로 본문에 명시됨 — 일치.')"><span class="num">⑤</span><span class="txt">Cammie Dunaway는 Nintendo의 임원이다.</span></li>
+    </ul>
+    <div class="explain" id="exp-q4"></div>
+    <button class="reset-btn" onclick="reset('q4')">↺ 다시 풀기</button>
+  </div>
+
+  <!-- Q5 글의 순서 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num">5</span>
+      <span class="quiz-type">글의 순서</span>
+    </div>
+    <div class="quiz-title">주어진 글에 이어질 글의 순서로 가장 적절한 것은?</div>
+    <div class="quiz-question eng">
+      <strong>주어진 글:</strong> The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices.
+      <br><br>
+      <strong>(A)</strong> "If there isn't a game available on your device, you're not going to get addicted to it," he stated in an interview. Likewise, no matter how far you are from games, resisting the temptation is never easy.
+      <br><br>
+      <strong>(B)</strong> Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade.
+      <br><br>
+      <strong>(C)</strong> Undoubtedly, availability is a key factor in all forms of addiction, according to Douglas Gentile, a distinguished professor of psychology at Iowa State University.
+    </div>
+    <ul class="choices">
+      <li class="choice" onclick="check(this, 'q5', false, '(A)의 he가 누구인지 (C)에서 먼저 소개되어야 함.')"><span class="num">①</span><span class="txt">(A) - (B) - (C)</span></li>
+      <li class="choice" onclick="check(this, 'q5', false, '(C)의 Gentile 인용 후 (A)에서 그의 발언이 이어져야 자연스러움.')"><span class="num">②</span><span class="txt">(B) - (A) - (C)</span></li>
+      <li class="choice" onclick="check(this, 'q5', true, '주어진 글(접근성 강화) → (C) 학자 소개 및 일반 명제 → (A) 해당 학자의 직접 인용 + 부연 → (B) 결과적으로 산업이 이를 의도해 왔다는 결론.')"><span class="num">③</span><span class="txt">(C) - (A) - (B)</span></li>
+      <li class="choice" onclick="check(this, 'q5', false, '(A)의 he는 (C)에서 소개된 Gentile을 가리키므로 (C)가 (A) 앞이어야 함.')"><span class="num">④</span><span class="txt">(C) - (B) - (A)</span></li>
+      <li class="choice" onclick="check(this, 'q5', false, '(B)는 결론에 해당하므로 마지막에 와야 함.')"><span class="num">⑤</span><span class="txt">(B) - (C) - (A)</span></li>
+    </ul>
+    <div class="explain" id="exp-q5"></div>
+    <button class="reset-btn" onclick="reset('q5')">↺ 다시 풀기</button>
+  </div>
+
+  <!-- 서술형 1 -->
+  <div class="essay-block">
+    <div class="quiz-header">
+      <span class="quiz-num">서</span>
+      <span class="quiz-type">서술형 1 · 빈칸 요약</span>
+    </div>
+    <div class="quiz-title">다음 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 그대로 쓰시오.</div>
+    <div class="essay-cond">[조건] 본문의 단어를 그대로 활용할 것 / 단수형/복수형은 본문 형태 그대로 / 각 빈칸에 한 단어만 쓸 것</div>
+    <div class="quiz-question eng">
+      The gaming industry has deliberately sought to make games a <strong>(A) ___________</strong> presence in everyday life, since (B) <strong>___________</strong> is regarded as a key factor in any form of addiction.
+    </div>
+    <textarea class="essay-textarea" placeholder="(A) ___________&#10;(B) ___________&#10;여기에 답을 작성하세요."></textarea>
+    <button class="essay-toggle" onclick="toggleAns('e1')">▾ 모범답안 보기</button>
+    <div class="essay-answer" id="ans-e1">
+      <span class="label">▸ 모범답안</span>
+      <div class="eng">(A) <strong>ubiquitous</strong> &nbsp;&nbsp;/&nbsp;&nbsp; (B) <strong>availability</strong></div>
+      <div class="kor">▸ 해설: (A)는 본문 6번 문장 "transforming gaming into a <strong>ubiquitous</strong> presence"에서, (B)는 본문 2번 문장 "<strong>availability</strong> is a key factor in all forms of addiction"에서 그대로 가져온다. 글 전체의 핵심 키워드 두 개를 묻는 빈칸 요약 문제.</div>
+    </div>
+  </div>
+
+  <!-- 서술형 2 -->
+  <div class="essay-block">
+    <div class="quiz-header">
+      <span class="quiz-num">서</span>
+      <span class="quiz-type">서술형 2 · 영작</span>
+    </div>
+    <div class="quiz-title">다음 우리말을 본문 표현을 활용하여 영어로 옮기시오.</div>
+    <div class="essay-cond">[조건] ① 'transform A into B' 구문을 반드시 사용할 것 ② 현재완료 시제로 쓸 것 ③ 'stated goal', 'ubiquitous', 'obsession' 표현을 모두 포함할 것 ④ 30단어 내외의 완전한 영어 문장으로 작성</div>
+    <div class="quiz-question">
+      ▸ <strong>우리말:</strong> 게임을 모두에게 편재한 존재이자 강박으로 변화시키는 것은 지난 10년간 게임 산업의 명시된 목표였다.
+    </div>
+    <textarea class="essay-textarea" placeholder="여기에 영문 답안을 작성하세요. (30단어 내외)"></textarea>
+    <button class="essay-toggle" onclick="toggleAns('e2')">▾ 모범답안 보기</button>
+    <div class="essay-answer" id="ans-e2">
+      <span class="label">▸ 모범답안</span>
+      <div class="eng">Transforming gaming into a ubiquitous presence and an obsession for everyone has been the gaming industry's stated goal for the last decade.</div>
+      <div class="kor">▸ 해설: 본문 6번 문장을 거의 그대로 활용하면 된다. 핵심은 ① 동명사 주어 'transforming'은 단수 취급하므로 'has been'(현재완료 단수), ② 'transform A into B' 구조 유지, ③ 동격 콤마 대신 'and'로 두 명사구를 연결해도 가능, ④ 'for the last decade'와 현재완료의 호응.</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /#p1 -->
+
+
+</div><!-- /.content -->
+
+<div class="footer">
+  <div class="gold">EDUCARE · 에듀케레 영수학원</div>
+  <div>경남 양산시 물금읍 · 055.363.8010 · 천일문 독해 Essential A-66</div>
+</div>
+</main>
+</div>
+
+<script>
+function showPassage(id, el) {
+  var lis = document.querySelectorAll('.passage-list li');
+  for (var i = 0; i < lis.length; i++) lis[i].classList.remove('active');
+  el.classList.add('active');
+  // 단일 지문이라 패널 전환 없음
+}
+
+function showTab(tabId, el) {
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  el.classList.add('active');
+  var panels = document.querySelectorAll('.panel');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  document.getElementById(tabId).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function check(el, qid, isCorrect, explanation) {
+  var parent = el.parentElement;
+  var choices = parent.querySelectorAll('.choice');
+  // 이미 답을 선택한 경우 무시
+  for (var i = 0; i < choices.length; i++) {
+    if (choices[i].classList.contains('correct') || choices[i].classList.contains('wrong')) {
+      if (choices[i] !== el) continue;
+    }
+  }
+  // 한 번이라도 채점되었으면 막기
+  if (parent.getAttribute('data-done') === '1') return;
+
+  if (isCorrect) {
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    // 정답도 표시
+    for (var i = 0; i < choices.length; i++) {
+      var oc = choices[i].getAttribute('onclick') || '';
+      if (oc.indexOf("'" + qid + "', true") !== -1) {
+        choices[i].classList.add('correct');
+      }
+    }
+  }
+  var exp = document.getElementById('exp-' + qid);
+  exp.innerHTML = (isCorrect ? '<b>✓ 정답입니다.</b> ' : '<b>✗ 오답입니다.</b> ') + explanation;
+  exp.classList.add('show');
+  parent.setAttribute('data-done', '1');
+}
+
+function reset(qid) {
+  var exp = document.getElementById('exp-' + qid);
+  exp.classList.remove('show');
+  exp.innerHTML = '';
+  // 해당 퀴즈 블록의 모든 choice 초기화
+  var blocks = document.querySelectorAll('.quiz-block');
+  for (var i = 0; i < blocks.length; i++) {
+    if (blocks[i].querySelector('#exp-' + qid)) {
+      var choices = blocks[i].querySelectorAll('.choice');
+      for (var j = 0; j < choices.length; j++) {
+        choices[j].classList.remove('correct');
+        choices[j].classList.remove('wrong');
+      }
+      var ul = blocks[i].querySelector('.choices');
+      if (ul) ul.removeAttribute('data-done');
+    }
+  }
+}
+
+function toggleAns(eid) {
+  var ans = document.getElementById('ans-' + eid);
+  ans.classList.toggle('show');
+}
+</script>
+</body>
+</html>
+
